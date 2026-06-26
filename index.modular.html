@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compact interactive web presentation based on Lesson 01: Fundamentals of Artificial Intelligence and Agentic AI.">
+  <title>Fundamentals of AI and Agentic AI</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <canvas class="signal-canvas" id="signalCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand-lockup">
+      <span class="brand-mark">AI</span>
+      <div>
+        <span class="deck-kicker">Lesson 01</span>
+        <strong>Fundamentals of AI and Agentic AI</strong>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn menu-toggle" id="sideMenuBtn" type="button" aria-label="Open topics menu" aria-controls="sideMenu" aria-expanded="false" title="Topics menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v2H4v-2Zm0 4.5h16v2H4v-2Zm0 4.5h16v2H4v-2Z"/></svg>
+      </button>
+      <button class="icon-btn" id="overviewBtn" type="button" aria-label="Open overview" title="Overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z"/></svg>
+      </button>
+      <button class="icon-btn" id="fullscreenBtn" type="button" aria-label="Toggle fullscreen" title="Fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4Zm14-3h-3V4h5v5h-2V6ZM6 15v3h3v2H4v-5h2Zm12 3v-3h2v5h-5v-2h3Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Presentation sections">
+    <button class="rail-dot is-active" type="button" data-target="0" aria-label="Start"></button>
+    <button class="rail-dot" type="button" data-target="2" aria-label="Foundations"></button>
+    <button class="rail-dot" type="button" data-target="9" aria-label="Attention"></button>
+    <button class="rail-dot" type="button" data-target="13" aria-label="Transformers"></button>
+    <button class="rail-dot" type="button" data-target="17" aria-label="NLP and LLMs"></button>
+    <button class="rail-dot" type="button" data-target="31" aria-label="Agentic AI"></button>
+    <button class="rail-dot" type="button" data-target="38" aria-label="Tech stack"></button>
+    <button class="rail-dot" type="button" data-target="42" aria-label="Close"></button>
+  </nav>
+
+  <main class="deck" id="deck" aria-live="polite">
+    <div class="deck-track" id="deckTrack">
+      <section class="page page-hero" data-section="Start" data-title="Opening Scenario">
+        <div class="page-grid hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Simplilearn x IITM Pravartak</p>
+            <h1>Fundamentals of Artificial Intelligence and Agentic AI</h1>
+            <p class="lead">A visual learning studio for AI foundations, transformers, LLMs, prompting, RAG, fine-tuning, agents, and the GenAI tech stack.</p>
+            <div class="hero-metrics" aria-label="Deck summary">
+              <span><strong>45</strong> pages</span>
+              <span><strong>6</strong> lesson arcs</span>
+              <span><strong>5</strong> checks</span>
+            </div>
+            <div class="hero-path" aria-label="Learning path">
+              <span>See</span><b></b><span>Simulate</span><b></b><span>Build</span>
+            </div>
+          </div>
+          <div class="scenario-panel" data-interaction="strategy-choice">
+            <span class="panel-label">Engage and Think</span>
+            <h2>Personalization strategy</h2>
+            <p>Your team is building a digital product and wants AI personalization. Should the system follow preset rules, learn from behavior, generate responses, or decide actions on its own?</p>
+            <div class="choice-grid">
+              <button class="choice-card is-selected" type="button" data-choice="rules">
+                <strong>Preset rules</strong>
+                <span>Consistent, predictable, limited in dynamic settings.</span>
+              </button>
+              <button class="choice-card" type="button" data-choice="learn">
+                <strong>Learn behavior</strong>
+                <span>Uses data patterns to adapt recommendations.</span>
+              </button>
+              <button class="choice-card" type="button" data-choice="generate">
+                <strong>Generate content</strong>
+                <span>Creates text, images, code, or summaries from prompts.</span>
+              </button>
+              <button class="choice-card" type="button" data-choice="agent">
+                <strong>Act toward goals</strong>
+                <span>Plans, uses tools, and adjusts across multi-step tasks.</span>
+              </button>
+            </div>
+            <output class="choice-output" id="strategyOutput">Rule-based AI is useful when the environment is stable and the desired output is known in advance.</output>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Start" data-title="Learning Route">
+        <div class="page-stack">
+          <p class="eyebrow">Learning objectives</p>
+          <h2>What this learning path helps you master</h2>
+          <div class="objective-grid">
+            <article class="objective-card">
+              <span>01</span>
+              <h3>Transformer components</h3>
+              <p>Identify attention, encoders, decoders, positional encoding, feed-forward layers, normalization, and stacking.</p>
+            </article>
+            <article class="objective-card">
+              <span>02</span>
+              <h3>Prompt and adaptation choices</h3>
+              <p>Apply prompting techniques, scenario patterns, retrieval augmented generation, fine-tuning, tools, and agents.</p>
+            </article>
+            <article class="objective-card">
+              <span>03</span>
+              <h3>Agentic AI categories</h3>
+              <p>Differentiate agent features, reasoning strategies, and deployment patterns for autonomous systems.</p>
+            </article>
+            <article class="objective-card">
+              <span>04</span>
+              <h3>Tech stack reasoning</h3>
+              <p>Assess infrastructure, model, data, orchestration, evaluation, and application layers for GenAI systems.</p>
+            </article>
+          </div>
+          <div class="route-strip" data-interaction="route-map" aria-label="Lesson route">
+            <button type="button" class="is-active" data-route="foundations">AI foundations</button>
+            <button type="button" data-route="attention">Attention</button>
+            <button type="button" data-route="transformers">Transformers</button>
+            <button type="button" data-route="llms">NLP and LLMs</button>
+            <button type="button" data-route="agents">Agentic AI</button>
+            <button type="button" data-route="stack">Tech stack</button>
+          </div>
+          <div class="route-detail" id="routeDetail">
+            <span>AI foundations</span>
+            <p>Start with the big map: AI, ML, deep learning, generative AI, and agentic AI are related but not interchangeable.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Foundations" data-title="AI Around You">
+        <div class="split-layout">
+          <div>
+            <p class="eyebrow">Beginner mental model</p>
+            <h2>You already use AI. This section gives names to what is happening.</h2>
+            <p class="lead">Click a daily-life example to see the invisible AI job behind it. This keeps the theory grounded before we move into transformers and agents.</p>
+            <div class="everyday-selector" data-interaction="everyday-ai">
+              <button type="button" class="is-active" data-example="unlock">Phone unlock</button>
+              <button type="button" data-example="maps">Maps route</button>
+              <button type="button" data-example="shopping">Shopping feed</button>
+              <button type="button" data-example="support">Support chat</button>
+            </div>
+          </div>
+          <div class="everyday-board">
+            <div class="example-device" id="everydayDevice">
+              <span class="device-label">Phone unlock</span>
+              <div class="device-screen">
+                <div class="scan-ring"></div>
+                <span id="everydaySignal">Face pattern matched</span>
+              </div>
+            </div>
+            <div class="example-breakdown">
+              <article><span>AI task</span><strong id="everydayTask">Perception</strong></article>
+              <article><span>Learns from</span><strong id="everydayData">Face examples</strong></article>
+              <article><span>Beginner idea</span><p id="everydayIdea">The system compares what it sees now with patterns it learned earlier.</p></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Foundations" data-title="AI Umbrella">
+        <div class="split-layout">
+          <div>
+            <p class="eyebrow">Introduction to AI</p>
+            <h2>AI is the broad umbrella. Agentic AI is the action layer.</h2>
+            <p class="lead">AI systems perform tasks that normally require human intelligence: reasoning, learning, problem-solving, perception, language understanding, and decision-making.</p>
+            <div class="inline-note" id="pyramidNote">Select a layer to see how it fits into modern AI products.</div>
+          </div>
+          <div class="pyramid" data-interaction="pyramid">
+            <button type="button" data-layer="ai" class="pyramid-layer layer-1 is-selected">Artificial intelligence</button>
+            <button type="button" data-layer="ml" class="pyramid-layer layer-2">Machine learning</button>
+            <button type="button" data-layer="dl" class="pyramid-layer layer-3">Deep learning</button>
+            <button type="button" data-layer="genai" class="pyramid-layer layer-4">Generative AI</button>
+            <button type="button" data-layer="agentic" class="pyramid-layer layer-5">Agentic AI</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Foundations" data-title="AI Family Picture">
+        <div class="split-layout deep-layout">
+          <div>
+            <p class="eyebrow">Interactive picture</p>
+            <h2>Think of modern AI as a stack of behaviors, not a list of buzzwords.</h2>
+            <p class="lead">Select each behavior to see what changes: the input, the intelligence used, and the kind of output a product can deliver.</p>
+            <div class="family-controls" data-interaction="ai-family" aria-label="AI family visual controls">
+              <button type="button" class="is-active" data-family="ai">AI</button>
+              <button type="button" data-family="ml">ML</button>
+              <button type="button" data-family="dl">Deep learning</button>
+              <button type="button" data-family="genai">GenAI</button>
+              <button type="button" data-family="agentic">Agentic AI</button>
+            </div>
+          </div>
+          <div class="family-picture" id="familyPicture" data-family="ai">
+            <div class="family-orbits" aria-hidden="true">
+              <span class="orbit orbit-ai"></span>
+              <span class="orbit orbit-ml"></span>
+              <span class="orbit orbit-dl"></span>
+              <span class="orbit orbit-genai"></span>
+              <span class="orbit orbit-agentic"></span>
+            </div>
+            <div class="family-center">
+              <span id="familyLabel">AI</span>
+              <strong id="familyTitle">Human-like task performance</strong>
+              <p id="familyBody">The broad field covering perception, reasoning, learning, language, and decision-making.</p>
+            </div>
+            <div class="family-flow">
+              <article>
+                <span>Input</span>
+                <strong id="familyInput">Problem or environment</strong>
+              </article>
+              <article>
+                <span>Intelligence</span>
+                <strong id="familyIntelligence">Reasoning, rules, or learned patterns</strong>
+              </article>
+              <article>
+                <span>Output</span>
+                <strong id="familyOutput">Decision, prediction, content, or action</strong>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Foundations" data-title="AI Evolution">
+        <div class="page-stack">
+          <p class="eyebrow">Overview of AI evolution</p>
+          <h2>From Turing's question to autonomous helpers</h2>
+          <button class="timeline-play" id="timelinePlay" type="button">Play evolution</button>
+          <div class="timeline" data-interaction="timeline">
+            <button type="button" class="timeline-node is-active" data-year="1950">1950</button>
+            <button type="button" class="timeline-node" data-year="1955">1955</button>
+            <button type="button" class="timeline-node" data-year="1959">1959</button>
+            <button type="button" class="timeline-node" data-year="1980">1980</button>
+            <button type="button" class="timeline-node" data-year="1989">1989</button>
+            <button type="button" class="timeline-node" data-year="1997">1997</button>
+            <button type="button" class="timeline-node" data-year="2012">2012</button>
+            <button type="button" class="timeline-node" data-year="2017">2017</button>
+            <button type="button" class="timeline-node" data-year="2022">2022</button>
+            <button type="button" class="timeline-node" data-year="2025">2025+</button>
+          </div>
+          <article class="timeline-detail" id="timelineDetail">
+            <span>1950</span>
+            <h3>Turing Test</h3>
+            <p>A machine is considered intelligent if a person cannot reliably tell whether they are interacting with a computer or a human.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" data-section="Foundations" data-title="Three AI Modes">
+        <div class="page-stack">
+          <p class="eyebrow">Traditional AI vs Generative AI vs Agentic AI</p>
+          <h2>Three modes of intelligence behave differently in products</h2>
+          <div class="mode-tabs" data-interaction="modes">
+            <div class="segmented" role="tablist" aria-label="AI mode comparison">
+              <button type="button" class="is-active" data-mode="traditional">Traditional AI</button>
+              <button type="button" data-mode="generative">Generative AI</button>
+              <button type="button" data-mode="agentic">Agentic AI</button>
+            </div>
+            <div class="mode-comparison">
+              <article class="mode-card mode-summary" id="modeSummary">
+                <span>Rule-driven</span>
+                <h3>Traditional AI</h3>
+                <p>Follows rules and produces fixed outputs. Strong for structured, step-by-step workflows where the environment is predictable.</p>
+              </article>
+              <div class="comparison-table" aria-label="Mode comparison table">
+                <div>Output</div><div id="modeOutput">Fixed decisions or classifications</div>
+                <div>Task handling</div><div id="modeTask">Structured tasks with known paths</div>
+                <div>Autonomy</div><div id="modeAutonomy">No autonomy; fully rule-driven</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Foundations" data-title="Which AI Should I Use?">
+        <div class="split-layout">
+          <div>
+            <p class="eyebrow">Live product examples</p>
+            <h2>Pick the product problem. The deck recommends the AI style.</h2>
+            <p class="lead">For beginners, the easiest question is not "Which model?" It is "What kind of behavior do I need from the system?"</p>
+            <div class="scenario-buttons" data-interaction="approach-lab">
+              <button type="button" class="is-active" data-scenario="discount">Apply discount rule</button>
+              <button type="button" data-scenario="recommend">Recommend videos</button>
+              <button type="button" data-scenario="reply">Draft support reply</button>
+              <button type="button" data-scenario="resolve">Resolve refund case</button>
+            </div>
+          </div>
+          <div class="approach-card">
+            <span class="panel-label">Recommended style</span>
+            <h3 id="approachTitle">Traditional AI</h3>
+            <p id="approachReason">Use fixed rules because the condition is clear: if cart value and coupon rules match, apply the discount.</p>
+            <div class="approach-flow" id="approachFlow">
+              <span>Input</span><span>Rules</span><span>Output</span>
+            </div>
+            <div class="approach-meter" aria-label="Autonomy level">
+              <span>Autonomy</span>
+              <b><i id="approachMeter" style="width: 18%"></i></b>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page page-quiz" data-section="Foundations" data-title="Quick Check: Foundations">
+        <div class="quiz-shell" data-quiz data-answer="2">
+          <p class="eyebrow">Quick Check</p>
+          <h2>What design limitation does traditional AI reveal?</h2>
+          <p class="lead">A competitor's product gives consistent outputs but fails in dynamic environments.</p>
+          <div class="quiz-options">
+            <button type="button">It lacks structured data access.</button>
+            <button type="button">It cannot run creative prompts.</button>
+            <button type="button">It cannot adapt to changing scenarios without rules.</button>
+            <button type="button">It requires large-scale human feedback to function.</button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite">Choose an answer.</div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Attention" data-title="Attention Intuition">
+        <div class="split-layout">
+          <div>
+            <p class="eyebrow">Introduction to attention</p>
+            <h2>Attention lets the model focus instead of treating everything equally.</h2>
+            <p class="lead">Inspired by human cognition, attention gives more importance to relevant parts of the input when making a decision.</p>
+            <ul class="compact-list">
+              <li>Improves accuracy by focusing on the most useful information.</li>
+              <li>Helps with distant context that step-by-step models often forget.</li>
+              <li>Powers context-aware responses in modern LLMs.</li>
+            </ul>
+          </div>
+          <div class="focus-stage" data-interaction="focus-stage">
+            <div class="focus-options" aria-label="Self-attention focus options">
+              <button type="button" class="focus-chip is-active" data-focus="current">Current page</button>
+              <button type="button" class="focus-chip" data-focus="clues">Earlier clues</button>
+              <button type="button" class="focus-chip" data-focus="characters">Characters</button>
+              <button type="button" class="focus-chip" data-focus="next">What comes next</button>
+            </div>
+            <div class="reader-visual" id="readerVisual" data-focus="current">
+              <div class="attention-lens" id="attentionLens" aria-hidden="true"><span>Current page</span></div>
+              <span class="reader-line"></span>
+              <span class="reader-line"></span>
+              <span class="reader-line"></span>
+              <span class="reader-line"></span>
+              <span class="reader-line"></span>
+            </div>
+            <output id="focusOutput">Self-attention is like reading a mystery novel while keeping the current page and relevant earlier clues in mind.</output>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Attention" data-title="Self-Attention Scores">
+        <div class="page-stack">
+          <p class="eyebrow">How attention scores are computed</p>
+          <h2>Click a word to see what it pays attention to</h2>
+          <div class="attention-lab" data-interaction="attention-lab">
+            <div class="sentence-row" id="sentenceRow" aria-label="Interactive sentence"></div>
+            <svg class="attention-lines" id="attentionLines" viewBox="0 0 900 230" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="attention-explain" id="attentionExplain">The word cat connects strongly to chases and mouse because it performs the action and relates to the object.</div>
+          </div>
+          <div class="heatmap-card">
+            <h3>Attention heatmap</h3>
+            <div class="heatmap" id="attentionHeatmap" aria-label="Attention heatmap"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Attention" data-title="Attention Math Walkthrough">
+        <div class="split-layout deep-layout attention-recipe-layout">
+          <div>
+            <p class="eyebrow">In-depth walkthrough</p>
+            <h2>Self-attention is a small recipe repeated at massive scale.</h2>
+            <p class="lead">For one token, the model asks what it is looking for, which tokens match, and what information should move forward into the next layer.</p>
+            <div class="inline-note" id="attentionRecipeNote">Each token is projected into Query, Key, and Value vectors. Query asks what the current token needs; Keys are matched against it; Values carry the information that can be copied forward.</div>
+            <div class="recipe-steps" data-interaction="attention-recipe" aria-label="Self-attention recipe steps">
+              <button type="button" class="is-active" data-recipe-step="qkv">Q, K, V</button>
+              <button type="button" data-recipe-step="score">Score</button>
+              <button type="button" data-recipe-step="mask">Mask</button>
+              <button type="button" data-recipe-step="softmax">Softmax</button>
+              <button type="button" data-recipe-step="context">Context</button>
+            </div>
+          </div>
+          <div class="recipe-visual" id="attentionRecipeVisual" data-step="qkv">
+            <div class="recipe-token-row" aria-label="Example tokens">
+              <span>The</span>
+              <span class="is-query">cat</span>
+              <span>chases</span>
+              <span>the</span>
+              <span>mouse</span>
+            </div>
+            <div class="recipe-stage-grid">
+              <article class="recipe-card" data-recipe-part="qkv" role="button" tabindex="0" aria-pressed="true">
+                <span>01</span>
+                <strong>Project vectors</strong>
+                <p>Make Query, Key, and Value views from the same token embeddings.</p>
+              </article>
+              <article class="recipe-card" data-recipe-part="score" role="button" tabindex="0" aria-pressed="false">
+                <span>02</span>
+                <strong>Compare matches</strong>
+                <p>Dot products estimate which tokens are useful for the query token.</p>
+              </article>
+              <article class="recipe-card" data-recipe-part="mask" role="button" tabindex="0" aria-pressed="false">
+                <span>03</span>
+                <strong>Block future tokens</strong>
+                <p>During generation, later tokens are hidden so prediction cannot peek ahead.</p>
+              </article>
+              <article class="recipe-card" data-recipe-part="softmax" role="button" tabindex="0" aria-pressed="false">
+                <span>04</span>
+                <strong>Normalize weights</strong>
+                <p>Softmax turns scores into probabilities that add up cleanly.</p>
+              </article>
+              <article class="recipe-card" data-recipe-part="context" role="button" tabindex="0" aria-pressed="false">
+                <span>05</span>
+                <strong>Mix values</strong>
+                <p>The weighted values become the token's richer contextual meaning.</p>
+              </article>
+            </div>
+            <div class="recipe-weight-strip" aria-label="Attention weights for cat">
+              <div style="--w: 8%"><span>The</span><b></b><em>0.08</em></div>
+              <div style="--w: 30%"><span>cat</span><b></b><em>0.30</em></div>
+              <div style="--w: 35%"><span>chases</span><b></b><em>0.35</em></div>
+              <div style="--w: 7%"><span>the</span><b></b><em>0.07</em></div>
+              <div style="--w: 20%"><span>mouse</span><b></b><em>0.20</em></div>
+            </div>
+            <div class="recipe-equation" id="attentionRecipeEquation">Embedding -> Query, Key, Value</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Attention" data-title="Why Self-Attention Wins">
+        <div class="page-stack">
+          <p class="eyebrow">Need for self-attention</p>
+          <h2>Self-attention solved three practical bottlenecks</h2>
+          <div class="win-grid">
+            <article class="win-card">
+              <span>Long-range context</span>
+              <div class="mini-diagram long-range"><b></b><b></b><b></b><b></b><b></b></div>
+              <p>It captures relationships between words even when they are far apart.</p>
+            </article>
+            <article class="win-card">
+              <span>Parallel processing</span>
+              <div class="mini-diagram parallel"><b></b><b></b><b></b><b></b><b></b></div>
+              <p>It processes all tokens at once instead of reading only one step at a time.</p>
+            </article>
+            <article class="win-card">
+              <span>Focused importance</span>
+              <div class="mini-diagram focus-bars"><b></b><b></b><b></b><b></b><b></b></div>
+              <p>It assigns weights to input tokens so the model can focus with precision.</p>
+            </article>
+          </div>
+          <div class="architecture-table">
+            <div><strong>Feature</strong><strong>Self-attention</strong><strong>RNNs</strong><strong>CNNs</strong></div>
+            <div><span>Parallel processing</span><span>Yes</span><span>No</span><span>Partial</span></div>
+            <div><span>Long dependencies</span><span>Yes</span><span>No</span><span>Limited</span></div>
+            <div><span>Training speed</span><span>Fast</span><span>Slow</span><span>Moderate</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Transformers" data-title="Transformer Architecture">
+        <div class="split-layout">
+          <div>
+            <p class="eyebrow">Introduction to transformers</p>
+            <h2>A transformer reads the whole sentence and weighs context at scale.</h2>
+            <p class="lead">The transformer replaced recurrence with attention, enabling faster, deeper, more context-aware sequence modeling.</p>
+            <div class="inline-note" id="transformerNote">Select a module in the diagram to inspect its role.</div>
+          </div>
+          <div class="transformer-board" data-interaction="transformer">
+            <img class="network-watermark" src="./assets/neural-network-cc0.svg" alt="" aria-hidden="true">
+            <span class="transformer-flow" aria-hidden="true"></span>
+            <button type="button" data-part="input" class="block is-active">Input tokens</button>
+            <button type="button" data-part="position" class="block">Positional encoding</button>
+            <button type="button" data-part="attention" class="block">Multi-head attention</button>
+            <button type="button" data-part="ffn" class="block">Feed-forward network</button>
+            <button type="button" data-part="norm" class="block">Layer normalization</button>
+            <button type="button" data-part="stack" class="block">Stacked layers</button>
+            <button type="button" data-part="decoder" class="block">Decoder output</button>
+            <span class="packet" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Transformers" data-title="Transformer Explainer Lab">
+        <div class="page-stack explainer-stack">
+          <div class="explainer-intro">
+            <div>
+              <p class="eyebrow">Interactive simulation</p>
+              <h2>Explore a live transformer pipeline in the browser.</h2>
+            </div>
+            <p class="lead">Use the embedded lab to inspect tokenization, embeddings, attention maps, MLP layers, output probabilities, temperature, and top-k or top-p sampling.</p>
+          </div>
+          <div class="explainer-shell">
+            <iframe
+              title="Transformer Explainer interactive simulation"
+              src="https://poloclub.github.io/transformer-explainer/"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+            <div class="explainer-guidance" aria-label="Suggested exploration path">
+              <article>
+                <span>Prompt</span>
+                <p>Type a short sentence and watch it split into tokens before becoming vectors.</p>
+              </article>
+              <article>
+                <span>Attention</span>
+                <p>Hover through attention maps to see which earlier tokens influence each prediction.</p>
+              </article>
+              <article>
+                <span>Sampling</span>
+                <p>Change temperature, top-k, and top-p to compare confident output with creative output.</p>
+              </article>
+              <a class="explainer-link" href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener noreferrer">Open full lab</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page page-quiz" data-section="Transformers" data-title="Quick Check: Attention">
+        <div class="quiz-shell" data-quiz data-answer="2">
+          <p class="eyebrow">Quick Check</p>
+          <h2>Which mechanism captures meaning across entire paragraphs?</h2>
+          <p class="lead">The model must connect related words even when they are far apart.</p>
+          <div class="quiz-options">
+            <button type="button">CNNs</button>
+            <button type="button">RNNs</button>
+            <button type="button">Self-attention</button>
+            <button type="button">None of the above</button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite">Choose an answer.</div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Transformers" data-title="Transformer Use Cases">
+        <div class="page-stack">
+          <p class="eyebrow">Industrial applications</p>
+          <h2>Transformers turn language context into product capability</h2>
+          <div class="use-case-grid">
+            <article class="use-card">
+              <span>Translation</span>
+              <p>Preserves context across sentences while converting language.</p>
+            </article>
+            <article class="use-card">
+              <span>Summarization</span>
+              <p>Condenses long documents into concise summaries.</p>
+            </article>
+            <article class="use-card">
+              <span>Sentiment analysis</span>
+              <p>Detects tone, emotion, and intent in reviews or feedback.</p>
+            </article>
+            <article class="use-card">
+              <span>Document classification</span>
+              <p>Categorizes documents based on content and semantics.</p>
+            </article>
+            <article class="use-card">
+              <span>Chatbots</span>
+              <p>Enables natural, context-aware conversations.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="NLP and LLMs" data-title="NLP Evolution">
+        <div class="page-stack">
+          <p class="eyebrow">Understanding NLP and the rise of LLMs</p>
+          <h2>NLP evolved from brittle rules to scalable neural models</h2>
+          <div class="evolution-ladder">
+            <article><span>Rule-based systems</span><p>Predefined rules, surface pattern matching, narrow domains.</p></article>
+            <article><span>Markov chains</span><p>Predict the next word from the current word only.</p></article>
+            <article><span>N-grams</span><p>Use fixed-size word sequences but struggle with long context and sparsity.</p></article>
+            <article><span>Neural models</span><p>RNNs, LSTMs, and transformers learn representations from data.</p></article>
+            <article><span>LLMs</span><p>Large transformer models trained on massive text corpora.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="NLP and LLMs" data-title="Markov and N-grams">
+        <div class="split-layout">
+          <div>
+            <p class="eyebrow">Probabilistic language modeling</p>
+            <h2>Early models predicted language with short memory.</h2>
+            <p class="lead">Markov chains look at the current word. N-grams extend that window, but still miss long-range meaning.</p>
+            <div class="segmented predictor-tabs" data-interaction="predictor">
+              <button type="button" class="is-active" data-context="iam">I am...</button>
+              <button type="button" data-context="apple">Apple...</button>
+              <button type="button" data-context="support">Support ticket...</button>
+            </div>
+          </div>
+          <div class="predictor-card">
+            <span class="panel-label">Next word guess</span>
+            <h3 id="predictorPrompt">I am</h3>
+            <div class="probability-list" id="probabilityList"></div>
+            <p id="predictorNote">A Markov-style model can strongly prefer common continuations, but it has little memory beyond its local context.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="NLP and LLMs" data-title="Large Language Models">
+        <div class="split-layout">
+          <div>
+            <p class="eyebrow">Introduction to LLMs</p>
+            <h2>LLMs scale language understanding through data, parameters, and transformers.</h2>
+            <p class="lead">They are trained on billions of words using deep learning techniques and can generate, translate, summarize, and answer questions in human-like language.</p>
+            <label class="token-input-label" for="tokenInput">Try a sentence</label>
+            <input id="tokenInput" class="token-input" value="AI agents plan tasks and use tools" autocomplete="off">
+            <div class="llm-task-buttons" data-interaction="llm-examples">
+              <button type="button" class="is-active" data-task="summarize">Summarize</button>
+              <button type="button" data-task="sentiment">Detect sentiment</button>
+              <button type="button" data-task="rewrite">Rewrite simply</button>
+            </div>
+          </div>
+          <div class="pipeline-card" data-interaction="tokenizer">
+            <div class="pipeline-step">Text</div>
+            <div class="pipeline-arrow"></div>
+            <div class="pipeline-step">Tokens</div>
+            <div class="pipeline-arrow"></div>
+            <div class="pipeline-step">Embeddings</div>
+            <div class="pipeline-arrow"></div>
+            <div class="pipeline-step">Transformer</div>
+            <div class="token-output" id="tokenOutput"></div>
+            <div class="llm-insights" id="llmInsights" aria-label="Model signals"></div>
+            <div class="llm-output" id="llmOutput">
+              <span>Summary</span>
+              <p>AI agents plan tasks and use tools.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="NLP and LLMs" data-title="Embedding Space">
+        <div class="split-layout deep-layout">
+          <div>
+            <p class="eyebrow">Interactive picture</p>
+            <h2>Embeddings place similar meanings near each other.</h2>
+            <p class="lead">An LLM does not store words as plain text while reasoning. It turns tokens into vectors, then uses distance and direction to compare meaning.</p>
+            <div class="embedding-controls" data-interaction="embedding-space" aria-label="Embedding scenario controls">
+              <button type="button" class="is-active" data-embedding="support">Support meanings</button>
+              <button type="button" data-embedding="finance">Finance meanings</button>
+              <button type="button" data-embedding="actions">Action meanings</button>
+            </div>
+            <div class="inline-note" id="embeddingNote">Support terms cluster by customer intent: refund, delay, complaint, policy, and escalation sit near each other because they often appear in related contexts.</div>
+          </div>
+          <div class="embedding-picture" id="embeddingPicture" data-embedding="support" aria-label="Interactive embedding space visualization">
+            <div class="embedding-axis axis-x">similarity</div>
+            <div class="embedding-axis axis-y">intent strength</div>
+            <button type="button" class="embedding-dot dot-a" data-word="refund">refund</button>
+            <button type="button" class="embedding-dot dot-b" data-word="delay">delay</button>
+            <button type="button" class="embedding-dot dot-c" data-word="policy">policy</button>
+            <button type="button" class="embedding-dot dot-d" data-word="escalate">escalate</button>
+            <button type="button" class="embedding-dot dot-e" data-word="invoice">invoice</button>
+            <button type="button" class="embedding-dot dot-f" data-word="delivery">delivery</button>
+            <div class="embedding-detail" id="embeddingDetail">
+              <span>refund</span>
+              <p>Nearby concepts help the model infer customer intent and choose a relevant response.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="NLP and LLMs" data-title="Pretrained LLM Examples">
+        <div class="page-stack">
+          <p class="eyebrow">Pretrained model examples</p>
+          <h2>Pretrained LLMs trade off capability, openness, cost, and deployment needs</h2>
+          <div class="model-grid">
+            <article class="model-card">
+              <span>GPT-4o</span>
+              <h3>Multimodal capability</h3>
+              <p>Strong at multilingual processing, complex reasoning, and real-time interactions; may require significant compute and bias controls.</p>
+            </article>
+            <article class="model-card">
+              <span>DeepSeek-R1</span>
+              <h3>Efficient reasoning</h3>
+              <p>Cost-efficient reasoning models can reduce serving expense, though domain tasks may still need careful tuning.</p>
+            </article>
+            <article class="model-card">
+              <span>LLaMA 3</span>
+              <h3>Open customization</h3>
+              <p>Open-source and customizable, with larger context windows and grouped-query attention for efficient inference.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="NLP and LLMs" data-title="Adapting LLMs">
+        <div class="page-stack">
+          <p class="eyebrow">Prompting, RAG, fine-tuning, tools, and agents</p>
+          <h2>Do not fine-tune first. Match the adaptation method to the problem.</h2>
+          <div class="adaptation-grid">
+            <article>
+              <span>Prompting</span>
+              <h3>Instructions and examples</h3>
+              <p>Best when the base model already knows the task and you need tone, structure, or constraints.</p>
+            </article>
+            <article>
+              <span>RAG</span>
+              <h3>External knowledge</h3>
+              <p>Best when answers depend on private, changing, or auditable information such as policies and docs.</p>
+            </article>
+            <article>
+              <span>Fine-tuning</span>
+              <h3>Learn a repeatable behavior</h3>
+              <p>Best when you need consistent style, domain format, labels, or procedures from many examples.</p>
+            </article>
+            <article>
+              <span>Tools and agents</span>
+              <h3>Act on the world</h3>
+              <p>Best when the system must call APIs, inspect state, plan steps, or complete a workflow.</p>
+            </article>
+          </div>
+          <div class="decision-strip" aria-label="LLM adaptation decision flow">
+            <span>Can prompt solve it?</span>
+            <span>Needs live/private facts?</span>
+            <span>Needs learned behavior?</span>
+            <span>Needs action?</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="NLP and LLMs" data-title="Prompting Techniques">
+        <div class="page-stack">
+          <p class="eyebrow">Prompt design fundamentals</p>
+          <h2>Good prompts specify the job, context, constraints, output, and checks.</h2>
+          <div class="prompt-technique-grid">
+            <article>
+              <span>01</span>
+              <h3>Role and goal</h3>
+              <p>Name the model's job and the outcome you want, such as "act as a support analyst and classify this ticket."</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Context</h3>
+              <p>Provide the customer message, document excerpt, policy, audience, product, or data the answer must use.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Examples</h3>
+              <p>Use one or two input-output examples when style, labels, or edge cases are hard to describe.</p>
+            </article>
+            <article>
+              <span>04</span>
+              <h3>Output format</h3>
+              <p>Ask for JSON, a table, bullets, an email, or a short decision memo when the product needs structure.</p>
+            </article>
+            <article>
+              <span>05</span>
+              <h3>Checks</h3>
+              <p>Tell the model to cite uncertainty, respect constraints, avoid unsupported claims, or ask one clarifying question.</p>
+            </article>
+          </div>
+          <div class="prompt-template" aria-label="Reusable prompt template">
+            <span>Reusable scaffold</span>
+            <code>Task -> Context -> Constraints -> Output format -> Quality check</code>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="NLP and LLMs" data-title="Prompt Scenarios">
+        <div class="page-stack">
+          <p class="eyebrow">Scenario-based prompting</p>
+          <h2>Different product scenarios need different prompt patterns.</h2>
+          <div class="prompt-scenario-grid">
+            <article>
+              <span>Support reply</span>
+              <p>Use empathy, policy context, customer history, and a clear next action.</p>
+              <code>Draft a concise reply. Use the policy excerpt. Acknowledge delay. Offer two options.</code>
+            </article>
+            <article>
+              <span>Document summary</span>
+              <p>Specify audience, length, must-keep facts, and what to ignore.</p>
+              <code>Summarize for a manager in 5 bullets. Keep dates, risks, decisions, and owners.</code>
+            </article>
+            <article>
+              <span>Data extraction</span>
+              <p>Provide a schema, allowed values, missing-value behavior, and validation rules.</p>
+              <code>Return JSON: category, urgency, amount. Use null when missing. Do not invent values.</code>
+            </article>
+            <article>
+              <span>Decision support</span>
+              <p>State criteria, trade-offs, assumptions, and the decision format.</p>
+              <code>Compare options by cost, latency, privacy, and risk. Recommend one and explain why.</code>
+            </article>
+          </div>
+          <div class="prompt-warning">
+            <span>Common failure</span>
+            <p>Vague prompts produce vague answers. If the product needs reliability, make the task, sources, format, and boundaries explicit.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="NLP and LLMs" data-title="Prompt Builder Lab">
+        <div class="split-layout deep-layout">
+          <div>
+            <p class="eyebrow">Interactive prompt simulation</p>
+            <h2>Pick a scenario and watch the prompt assemble itself.</h2>
+            <p class="lead">This lab turns the prompt scaffold into a concrete product prompt. Compare how the task, context, constraints, output format, and check change by scenario.</p>
+            <div class="prompt-lab-controls" data-interaction="prompt-builder" aria-label="Prompt builder scenarios">
+              <button type="button" class="is-active" data-prompt-scenario="support">Support</button>
+              <button type="button" data-prompt-scenario="meeting">Meeting</button>
+              <button type="button" data-prompt-scenario="extract">Extract</button>
+              <button type="button" data-prompt-scenario="decision">Decision</button>
+            </div>
+          </div>
+          <div class="prompt-lab">
+            <div class="prompt-lab-score" id="promptBuilderScore" aria-label="Prompt quality score"></div>
+            <div class="prompt-window">
+              <div class="prompt-window-toolbar">
+                <span>Prompt window</span>
+                <button type="button" id="copyPromptBtn" class="copy-prompt-btn" aria-label="Copy generated prompt">Copy Prompt</button>
+              </div>
+              <pre id="promptBuilderOutput" aria-label="Generated prompt"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="NLP and LLMs" data-title="RAG Pipeline">
+        <div class="split-layout deep-layout">
+          <div>
+            <p class="eyebrow">Retrieval augmented generation</p>
+            <h2>RAG connects the model to trusted knowledge at answer time.</h2>
+            <p class="lead">Instead of asking the model to memorize everything, RAG retrieves relevant chunks from a knowledge base and gives them to the model as grounded context.</p>
+            <ul class="compact-list">
+              <li>Use RAG for policies, product catalogs, internal docs, tickets, contracts, and fast-changing facts.</li>
+              <li>Evaluate retrieval quality separately from answer quality.</li>
+              <li>Return citations or source snippets when users need trust and auditability.</li>
+            </ul>
+          </div>
+          <div class="rag-board" aria-label="RAG pipeline diagram">
+            <div class="rag-lane rag-ingest">
+              <span>Ingest</span>
+              <p>Documents -> clean -> chunk -> embed -> vector database</p>
+            </div>
+            <div class="rag-lane rag-query">
+              <span>Query</span>
+              <p>User question -> embed -> retrieve -> rerank -> context</p>
+            </div>
+            <div class="rag-lane rag-generate">
+              <span>Generate</span>
+              <p>Prompt + retrieved context -> answer + citations</p>
+            </div>
+            <div class="rag-kb">
+              <strong>Knowledge base</strong>
+              <span>Policies</span>
+              <span>Docs</span>
+              <span>Tickets</span>
+              <span>FAQs</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="NLP and LLMs" data-title="RAG Retrieval Simulator">
+        <div class="split-layout deep-layout">
+          <div>
+            <p class="eyebrow">Interactive RAG simulation</p>
+            <h2>Retrieval quality controls answer quality.</h2>
+            <p class="lead">Choose a user question and inspect which chunks were retrieved. The model can only ground its answer in the context it receives.</p>
+            <div class="rag-sim-controls" data-interaction="rag-sim" aria-label="RAG query scenarios">
+              <button type="button" class="is-active" data-rag-query="refund">Refund policy</button>
+              <button type="button" data-rag-query="onboarding">Onboarding</button>
+              <button type="button" data-rag-query="billing">Billing</button>
+            </div>
+            <div class="inline-note" id="ragSimNote">High similarity chunks mention delay, eligibility, refund windows, and escalation. This gives the answer enough evidence to stay grounded.</div>
+          </div>
+          <div class="rag-sim-board">
+            <div class="rag-query-card">
+              <span>User question</span>
+              <p id="ragSimQuestion">Can I get a refund if my delivery is late?</p>
+            </div>
+            <div class="rag-result-list" id="ragSimResults" aria-label="Retrieved chunks"></div>
+            <div class="rag-answer" id="ragSimAnswer"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="NLP and LLMs" data-title="RAG Product Wireframe">
+        <div class="page-stack">
+          <p class="eyebrow">Wireframe block diagram</p>
+          <h2>A RAG product is a user interface plus a retrieval system behind it.</h2>
+          <div class="wireframe-board rag-wireframe">
+            <div class="wireframe-panel user-panel">
+              <span>User app</span>
+              <div class="wire-line wide"></div>
+              <div class="wire-line"></div>
+              <div class="wire-button"></div>
+            </div>
+            <div class="wire-arrow">Prompt</div>
+            <div class="wireframe-panel retrieve-panel">
+              <span>Retrieve</span>
+              <div class="mini-stack">
+                <b>Embed query</b>
+                <b>Vector search</b>
+                <b>Rerank chunks</b>
+              </div>
+            </div>
+            <div class="wire-arrow">Context</div>
+            <div class="wireframe-panel answer-panel">
+              <span>Answer</span>
+              <div class="wire-line wide"></div>
+              <div class="wire-line"></div>
+              <div class="citation-row"><i></i><i></i><i></i></div>
+            </div>
+            <div class="wireframe-panel source-panel">
+              <span>Knowledge sources</span>
+              <div class="source-cards">
+                <b>Policies</b>
+                <b>Docs</b>
+                <b>Tickets</b>
+                <b>FAQs</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="NLP and LLMs" data-title="Fine-Tuning Lifecycle">
+        <div class="split-layout deep-layout">
+          <div>
+            <p class="eyebrow">Fine-tuning and model customization</p>
+            <h2>Fine-tuning changes model behavior; RAG changes model context.</h2>
+            <p class="lead">Fine-tuning trains on examples so the model becomes more consistent at a task. It is not the right place to store facts that change every week.</p>
+            <div class="tuning-contrast">
+              <article>
+                <span>Use fine-tuning for</span>
+                <p>Style, format, classification, extraction schemas, domain phrasing, and repeated workflows.</p>
+              </article>
+              <article>
+                <span>Use RAG for</span>
+                <p>Knowledge updates, document search, citations, policy lookup, and customer-specific context.</p>
+              </article>
+            </div>
+          </div>
+          <div class="tuning-flow" aria-label="Fine-tuning lifecycle">
+            <article><span>01</span><strong>Collect examples</strong><p>High-quality input and ideal output pairs.</p></article>
+            <article><span>02</span><strong>Train efficiently</strong><p>Supervised fine-tuning, LoRA, adapters, or full tuning.</p></article>
+            <article><span>03</span><strong>Evaluate</strong><p>Holdout tests, human review, regressions, safety checks.</p></article>
+            <article><span>04</span><strong>Deploy and monitor</strong><p>Versioning, fallbacks, telemetry, drift, and rollback.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page page-quiz" data-section="NLP and LLMs" data-title="Quick Check: NLP">
+        <div class="quiz-shell" data-quiz data-answer="2">
+          <p class="eyebrow">Quick Check</p>
+          <h2>When is RAG usually a better first choice than fine-tuning?</h2>
+          <div class="quiz-options">
+            <button type="button">When you need a completely new neural architecture.</button>
+            <button type="button">When the model must memorize changing company policies.</button>
+            <button type="button">When answers depend on private or frequently updated documents.</button>
+            <button type="button">When the output must never include sources.</button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite">Choose an answer.</div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Agentic AI" data-title="Agentic AI Overview">
+        <div class="split-layout">
+          <div>
+            <p class="eyebrow">Introduction to Agentic AI</p>
+            <h2>Agentic AI perceives, reasons, and acts toward goals.</h2>
+            <p class="lead">These systems operate autonomously, make decisions, interact with the environment, and often collaborate with other agents to complete complex tasks.</p>
+          </div>
+          <div class="agent-loop">
+            <div class="loop-center">Goal</div>
+            <div class="loop-node node-a">Perceive</div>
+            <div class="loop-node node-b">Reason</div>
+            <div class="loop-node node-c">Act</div>
+            <div class="loop-node node-d">Learn</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Agentic AI" data-title="Why Agents Matter">
+        <div class="page-stack">
+          <p class="eyebrow">Need for Agentic AI</p>
+          <h2>Agents matter when a product needs autonomy, not just generation</h2>
+          <div class="need-grid">
+            <article><span>Adaptability</span><p>Adjusts to new inputs and environments with minimal human intervention.</p></article>
+            <article><span>Decision-making</span><p>Learns from past experiences and refines reasoning.</p></article>
+            <article><span>Autonomy</span><p>Operates independently and pursues goals without step-by-step guidance.</p></article>
+            <article><span>Collaboration</span><p>Coordinates with other agents or systems to complete complex work.</p></article>
+          </div>
+          <div class="applications-strip">
+            <span>AI assistants</span>
+            <span>Autonomous vehicles</span>
+            <span>Finance</span>
+            <span>Healthcare</span>
+            <span>E-commerce</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Agentic AI" data-title="Agent Workflow Simulator">
+        <div class="split-layout">
+          <div>
+            <p class="eyebrow">Introduction to agents</p>
+            <h2>An agent breaks a goal into steps, uses tools, observes results, and adapts.</h2>
+            <p class="lead">This simulator follows the lesson's agent logic: plan, reason, use tools, observe, reflect, and refine.</p>
+            <div class="agent-scenarios" data-interaction="agent-scenarios">
+              <button type="button" class="is-active" data-agent-scenario="support">Support</button>
+              <button type="button" data-agent-scenario="travel">Travel</button>
+              <button type="button" data-agent-scenario="code">Coding</button>
+            </div>
+            <button class="primary-action" type="button" id="runAgentStep">Run next step</button>
+          </div>
+          <div class="workflow-sim" data-interaction="agent-workflow">
+            <div class="workflow-stage is-active">Goal</div>
+            <div class="workflow-stage">Plan</div>
+            <div class="workflow-stage">Tool use</div>
+            <div class="workflow-stage">Observation</div>
+            <div class="workflow-stage">Reflection</div>
+            <div class="workflow-stage">Answer</div>
+            <output class="agent-log" id="agentLog">Goal: personalize support responses while respecting customer context.</output>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Agentic AI" data-title="Agent Capabilities">
+        <div class="page-stack">
+          <p class="eyebrow">Capabilities of an AI agent</p>
+          <h2>Three capabilities separate agents from stateless prompt responders</h2>
+          <div class="capability-grid" data-interaction="capabilities">
+            <button type="button" class="capability-card is-active" data-capability="interactivity">
+              <span>Interactivity</span>
+              <p>Communicates with people or systems by receiving input and giving output.</p>
+            </button>
+            <button type="button" class="capability-card" data-capability="memory">
+              <span>Memory</span>
+              <p>Stores and recalls information from past interactions to stay consistent.</p>
+            </button>
+            <button type="button" class="capability-card" data-capability="autonomy">
+              <span>Autonomy</span>
+              <p>Plans and completes tasks independently without step-by-step guidance.</p>
+            </button>
+          </div>
+          <div class="capability-demo" id="capabilityDemo">Interactivity: The agent can answer, ask clarifying questions, and work inside chat, voice, or team tools.</div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Agentic AI" data-title="Thinking Techniques">
+        <div class="page-stack">
+          <p class="eyebrow">Advanced thinking techniques</p>
+          <h2>Agents use structured reasoning loops to improve outcomes</h2>
+          <div class="technique-tabs" data-interaction="techniques">
+            <div class="segmented" role="tablist" aria-label="Agent thinking techniques">
+              <button type="button" class="is-active" data-technique="react">ReAct</button>
+              <button type="button" data-technique="reflection">Reflection</button>
+              <button type="button" data-technique="cot">Chain-of-Thought</button>
+            </div>
+            <div class="technique-board" id="techniqueBoard">
+              <article><span>Reasoning</span><p>Think about the current situation.</p></article>
+              <article><span>Action</span><p>Use a tool, API, or other external operation.</p></article>
+              <article><span>Observation</span><p>Receive and inspect the result.</p></article>
+              <article><span>Repeat</span><p>Use new information to reason again.</p></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Agentic AI" data-title="Agent Types">
+        <div class="page-stack">
+          <p class="eyebrow">Types and deployment architectures</p>
+          <h2>Agents can react, initiate, work alone, or coordinate</h2>
+          <div class="agent-type-grid">
+            <article>
+              <span>Reactive</span>
+              <p>Responds immediately to inputs or changes without planning. Example: a thermostat turns on cooling when it gets hot.</p>
+            </article>
+            <article>
+              <span>Proactive</span>
+              <p>Plans and takes initiative toward long-term outcomes. Example: an assistant books a ride before a meeting.</p>
+            </article>
+            <article>
+              <span>Single-agent</span>
+              <p>One autonomous agent perceives its environment and acts independently.</p>
+            </article>
+            <article>
+              <span>Multi-agent</span>
+              <p>Multiple specialized agents coordinate, cooperate, or compete to solve complex problems.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page page-quiz" data-section="Agentic AI" data-title="Quick Check: Agents">
+        <div class="quiz-shell" data-quiz data-answer="1">
+          <p class="eyebrow">Quick Check</p>
+          <h2>What distinguishes Agentic AI from Generative AI?</h2>
+          <p class="lead">Your product team wants AI systems that operate with minimal prompts.</p>
+          <div class="quiz-options">
+            <button type="button">Generative AI uses self-attention.</button>
+            <button type="button">Agentic AI can act autonomously across tasks.</button>
+            <button type="button">Generative AI integrates visual data.</button>
+            <button type="button">Agentic AI does not require model training.</button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite">Choose an answer.</div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Tech Stack" data-title="GenAI Tech Stack">
+        <div class="split-layout">
+          <div>
+            <p class="eyebrow">Overview of tech stack</p>
+            <h2>The tech stack turns models into usable systems.</h2>
+            <p class="lead">GenAI systems become easier to design when you separate infrastructure, model, orchestration, and application layers.</p>
+            <div class="inline-note" id="stackNote">Select a layer to inspect its product role.</div>
+          </div>
+          <div class="stack-diagram" data-interaction="stack">
+            <span class="stack-packet" aria-hidden="true"></span>
+            <button type="button" class="stack-layer is-active" data-layer="app">Application layer</button>
+            <button type="button" class="stack-layer" data-layer="orch">Orchestration layer</button>
+            <button type="button" class="stack-layer" data-layer="model">Model layer</button>
+            <button type="button" class="stack-layer" data-layer="infra">Infrastructure layer</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Tech Stack" data-title="AI App Wireframe">
+        <div class="page-stack">
+          <p class="eyebrow">Product architecture wireframe</p>
+          <h2>Most useful AI apps are a chain of small, testable blocks.</h2>
+          <div class="app-wireframe">
+            <article class="app-frame">
+              <span>Application</span>
+              <div class="app-topbar"></div>
+              <div class="app-body">
+                <i></i><i></i><i></i>
+              </div>
+            </article>
+            <article class="app-block prompt-block"><span>Prompt</span><p>Task, context, format, guardrails</p></article>
+            <article class="app-block context-block"><span>Context</span><p>RAG, memory, user state, docs</p></article>
+            <article class="app-block model-block"><span>Model</span><p>LLM, embedding model, fine-tuned model</p></article>
+            <article class="app-block tool-block"><span>Tools</span><p>APIs, search, databases, actions</p></article>
+            <article class="app-block eval-block"><span>Evaluation</span><p>Tests, traces, feedback, monitoring</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Tech Stack" data-title="Orchestration Difference">
+        <div class="page-stack">
+          <p class="eyebrow">GenAI vs Agentic AI orchestration</p>
+          <h2>The orchestration layer is the key differentiator</h2>
+          <div class="orchestration-grid">
+            <article class="orchestration-card">
+              <span>GenAI orchestration</span>
+              <p>Coordinates models, data pipelines, and human-defined workflows that the AI follows step by step.</p>
+              <ul class="compact-list">
+                <li>Static workflow</li>
+                <li>Human-defined API sequence</li>
+                <li>Great for embedded generation features</li>
+              </ul>
+            </article>
+            <article class="orchestration-card accent">
+              <span>Agentic orchestration</span>
+              <p>Enables agents to plan, decide, use tools, and adapt based on context and outcome feedback.</p>
+              <ul class="compact-list">
+                <li>Dynamic workflow</li>
+                <li>Context-aware model and tool selection</li>
+                <li>Ideal for multi-step product flows</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page page-quiz" data-section="Tech Stack" data-title="Quick Check: Stack">
+        <div class="quiz-shell" data-quiz data-answer="2">
+          <p class="eyebrow">Quick Check</p>
+          <h2>Which tech stack layer decides which AI models or tools should be used?</h2>
+          <div class="quiz-options">
+            <button type="button">Application layer</button>
+            <button type="button">Model layer</button>
+            <button type="button">Orchestration layer</button>
+            <button type="button">Infrastructure layer</button>
+          </div>
+          <div class="quiz-feedback" aria-live="polite">Choose an answer.</div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Close" data-title="Real-World AI Examples">
+        <div class="page-stack">
+          <p class="eyebrow">Real-world examples</p>
+          <h2>Production AI is a set of patterns working together.</h2>
+          <div class="realworld-grid">
+            <article>
+              <span>Customer support</span>
+              <p>RAG for policy lookup, prompting for tone, tools for order status, agent approvals for refunds.</p>
+            </article>
+            <article>
+              <span>Healthcare intake</span>
+              <p>Structured extraction, triage rules, clinical knowledge retrieval, human review, audit logs.</p>
+            </article>
+            <article>
+              <span>Finance ops</span>
+              <p>Anomaly detection, document RAG, strict citations, approval workflows, monitoring for drift.</p>
+            </article>
+            <article>
+              <span>Legal review</span>
+              <p>Contract search, clause extraction, summary prompts, citation-first answers, privacy controls.</p>
+            </article>
+            <article>
+              <span>Software teams</span>
+              <p>Coding agents inspect files, propose patches, run tests, summarize diffs, and keep humans in control.</p>
+            </article>
+            <article>
+              <span>Education</span>
+              <p>Personalized tutoring prompts, curriculum RAG, progress memory, safety boundaries, teacher dashboards.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Close" data-title="Useful Learning Links">
+        <div class="page-stack">
+          <p class="eyebrow">Resources to continue learning</p>
+          <h2>Use these links when you move from slides to building.</h2>
+          <div class="resource-grid">
+            <a href="https://huggingface.co/docs" target="_blank" rel="noopener noreferrer"><span>Hugging Face Docs</span><p>Models, datasets, Spaces, Transformers, and open-source ML tooling.</p></a>
+            <a href="https://huggingface.co/docs/hub/model-cards" target="_blank" rel="noopener noreferrer"><span>Model Cards</span><p>Learn how to inspect model purpose, limitations, and responsible-use details.</p></a>
+            <a href="https://platform.openai.com/docs/guides/text" target="_blank" rel="noopener noreferrer"><span>OpenAI Text Guide</span><p>Text generation, prompting, structured outputs, tools, and production concepts.</p></a>
+            <a href="https://cookbook.openai.com/" target="_blank" rel="noopener noreferrer"><span>OpenAI Cookbook</span><p>Hands-on examples for prompts, RAG, evaluations, agents, and optimization.</p></a>
+            <a href="https://teachablemachine.withgoogle.com/train" target="_blank" rel="noopener noreferrer"><span>Teachable Machine</span><p>Train a small model in the browser using images, sounds, or poses.</p></a>
+            <a href="https://playground.tensorflow.org/" target="_blank" rel="noopener noreferrer"><span>TensorFlow Playground</span><p>Experiment visually with neural networks, features, layers, and learning behavior.</p></a>
+            <a href="https://docs.langchain.com/oss/python/langchain/rag" target="_blank" rel="noopener noreferrer"><span>LangChain RAG</span><p>Build retrieval pipelines and agents over documents and knowledge bases.</p></a>
+            <a href="https://developers.llamaindex.ai/python/framework/understanding/rag/" target="_blank" rel="noopener noreferrer"><span>LlamaIndex RAG</span><p>Learn RAG concepts, retrievers, indexes, query engines, and document agents.</p></a>
+            <a href="https://docs.trychroma.com/docs/overview/getting-started" target="_blank" rel="noopener noreferrer"><span>Chroma</span><p>Local-first vector database for embeddings, metadata, and semantic search.</p></a>
+            <a href="https://docs.pinecone.io/guides/get-started/quickstart" target="_blank" rel="noopener noreferrer"><span>Pinecone</span><p>Managed vector database quickstart for semantic search and RAG.</p></a>
+            <a href="https://docs.wandb.ai/weave" target="_blank" rel="noopener noreferrer"><span>W&amp;B Weave</span><p>Trace, evaluate, compare, and improve LLM applications over time.</p></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-section="Close" data-title="Discussion and Takeaways">
+        <div class="split-layout">
+          <div class="discussion-card">
+            <p class="eyebrow">Discussion</p>
+            <h2>Rules, models, or agents: what is the smarter AI move?</h2>
+            <p class="lead">For an AI-powered customer support dashboard, which approach would you choose now, and how did your answer change after the lesson?</p>
+            <div class="discussion-prompts">
+              <span>Predictability</span>
+              <span>Adaptability</span>
+              <span>Creativity</span>
+              <span>Autonomy</span>
+              <span>Risk control</span>
+            </div>
+          </div>
+          <div class="takeaway-card">
+            <p class="eyebrow">Key takeaways</p>
+            <ol class="takeaway-list">
+              <li>AI evolved from rule-based systems to autonomous, goal-driven agents.</li>
+              <li>Attention and transformers are the foundation for contextual language understanding.</li>
+              <li>LLMs overcome many limits of earlier NLP models through scale, context, and deep learning.</li>
+              <li>RAG brings trusted knowledge at answer time; fine-tuning teaches repeatable behavior.</li>
+              <li>Agents combine interactivity, memory, autonomy, and collaboration.</li>
+              <li>ReAct, reflection, and chain-of-thought help agents handle multi-step tasks.</li>
+              <li>Orchestration determines whether a workflow is static or adaptive.</li>
+            </ol>
+            <div class="qa-label">Q&amp;A</div>
+            <div class="profile-links" aria-label="Connect with Mohamed Rasik">
+              <span>Connect with Mohamed Rasik</span>
+              <a href="https://www.linkedin.com/in/mohamedrasikr/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://github.com/mohamedrasikr" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://mohamedrasik.space" target="_blank" rel="noopener noreferrer">Website</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="controls">
+    <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5 8.5 12l7 7"/></svg>
+    </button>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="sectionName">Start</span>
+        <span><span id="currentPage">1</span>/<span id="totalPages">45</span></span>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <button class="nav-btn" id="nextBtn" type="button" aria-label="Next page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 5 7 7-7 7"/></svg>
+    </button>
+  </footer>
+
+  <div class="overview" id="overview" hidden>
+    <div class="overview-panel">
+      <div class="overview-header">
+        <div>
+          <p class="eyebrow">Overview</p>
+          <h2>Compact lesson map</h2>
+        </div>
+        <button class="icon-btn" id="closeOverviewBtn" type="button" aria-label="Close overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm12.6 1.4L6.4 19 5 17.6 17.6 5 19 6.4Z"/></svg>
+        </button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <aside class="side-menu" id="sideMenu" hidden aria-label="Topics and subtopics menu">
+    <div class="side-menu-panel">
+      <div class="side-menu-header">
+        <div>
+          <p class="eyebrow">Navigate</p>
+          <h2>Topics and subtopics</h2>
+        </div>
+        <button class="icon-btn" id="closeSideMenuBtn" type="button" aria-label="Close topics menu" title="Close menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm12.6 1.4L6.4 19 5 17.6 17.6 5 19 6.4Z"/></svg>
+        </button>
+      </div>
+      <button class="side-menu-action" id="menuFullscreenBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4Zm14-3h-3V4h5v5h-2V6ZM6 15v3h3v2H4v-5h2Zm12 3v-3h2v5h-5v-2h3Z"/></svg>
+        <span id="menuFullscreenLabel">Maximize presentation</span>
+      </button>
+      <nav class="side-menu-nav" id="sideMenuNav" aria-label="Slide topics"></nav>
+    </div>
+  </aside>
+
+  <script type="module" src="./js/core.js"></script>
+</body>
+</html>
