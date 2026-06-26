@@ -30,38 +30,6 @@ No build step is required. Open `index.html` directly in a browser.
 
 The file is self-contained: HTML, CSS, JavaScript, and the two open-source visual assets are embedded in the page.
 
-## Optional Dev Server
-
-Install dependencies if needed:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Open the local URL shown by Vite, usually:
-
-```text
-http://127.0.0.1:5173/
-```
-
-## Build
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-Preview the production build:
-
-```bash
-npm run preview
 ```
 
 ## Controls
